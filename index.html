@@ -1476,7 +1476,7 @@ function homeView(){
   return `<h1>Rummy and Me</h1><p class="muted">Traditional and Bangalore rummy for 2 to 8 players. Version 4.5, updated Dec 28, 6:01 PM</p>
   ${online && !online.online ? '<p class="panel muted">Practice mode: online play is not set up yet, so you can only play against bots on this phone.</p>' : ''}
   ${off ? `<div class="panel offnote" role="status"><p><b>No internet right now.</b> ${pending ? `Table ${esc(pending)} opens when you are connected again. ` : ''}You can still play offline with bots.</p><button class="alt" data-do="retry">Try again</button></div>${soloPanel()}${friends}` : friends + soloPanel()}
-  <div class="panel" id="rules"><b>Rules and how to play</b><p class="row"><button class="alt" data-do="howto" data-v="traditional">Traditional</button><button class="alt" data-do="howto" data-v="bangalore">Bangalore</button></p></div>`;
+  <div class="panel" id="rules"><b>Rules and how to play</b><p class="row"><button class="alt" data-do="howto" data-v="traditional">Traditional</button><button class="alt" data-do="howto" data-v="bangalore">Bangalore</button></p></div><p style="text-align:center;margin:18px 0 4px;font-size:13px"><a href="/privacy" style="color:var(--dim)">Privacy Policy</a></p>`;
 }
 // Someone who opened an invite link but has no seat yet.
 function invitedView(){

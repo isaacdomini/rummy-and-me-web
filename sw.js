@@ -13,6 +13,7 @@ self.addEventListener('activate', e => e.waitUntil(self.clients.claim()));
 self.addEventListener('fetch', e => {
   const { request } = e, url = new URL(request.url);
   if (request.method !== 'GET' || !url.href.startsWith(HOME)) return;      // Firebase and everything else goes straight through
+  if ([ '/privacy', '/privacy/', '/privacy.html' ].includes(url.pathname)) return;
   const key = request.mode === 'navigate' ? HOME : url.origin + url.pathname;
   const fresh = fetch(key, { cache:'no-cache' }).then(async r => {
     if (r.ok && !r.redirected) await (await caches.open(CACHE)).put(key, r.clone());
